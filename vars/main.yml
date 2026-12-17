@@ -8,4 +8,6 @@ _base_arch:
   armv7l: 'arm'
   armv6l: 'arm'
 
+_terraform_arch: "{{ _base_arch[ansible_facts['architecture']] | default('amd64') }}"
+
 _terraform_checksum_url: "https://releases.hashicorp.com/terraform/{{ _terraform_version }}/terraform_{{ _terraform_version }}_SHA256SUMS"

@@ -30,7 +30,7 @@
 - name: Linux/Unix | Download Terraform archive
   ansible.builtin.get_url:
     url: "{{ terraform_pkg_url }}"
-    dest: "/tmp/terraform_{{ _terraform_version }}_linux_{{ _base_arch[ansible_facts['architecture']] | default('amd64') }}.zip"
+    dest: "/tmp/terraform_{{ _terraform_version }}_linux_{{ _terraform_arch }}.zip"
     checksum: "{{ ('sha256:' + terraform_checksum_url) if terraform_checksum_verify else omit }}"
     mode: '0644'
   check_mode: false
@@ -38,7 +38,7 @@
 
 - name: Linux/Unix | Install Terraform
   ansible.builtin.unarchive:
-    src: "/tmp/terraform_{{ _terraform_version }}_linux_{{ _base_arch[ansible_facts['architecture']] | default('amd64') }}.zip"
+    src: "/tmp/terraform_{{ _terraform_version }}_linux_{{ _terraform_arch }}.zip"
     dest: "{{ terraform_path }}"
     remote_src: true
   when: _terraform_version not in ( terraform_installed_version.stdout_lines | default(['empty'], true) | first )
