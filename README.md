@@ -7,10 +7,8 @@ This role provide a compliance for install terraform on your target host.
 
 ## Requirements
 
-This role was developed using Ansible 2.5 Backwards compatibility is not guaranteed.
+This role requires ansible-core 2.19 or later.
 Use `ansible-galaxy install diodonfrost.terraform` to install the role on your system.
-*   Ansible >= 2.8
-*   Python >= 2.7
 
 ## Role Variables
 
@@ -65,7 +63,7 @@ This role can also install a specific version of terraform.
 - hosts: localhost
   become: true
   roles:
-    - role: ansible-role-terraform
+    - role: diodonfrost.terraform
       vars:
         terraform_version: 0.12.0-rc1
 ```
@@ -77,7 +75,7 @@ Install Terraform 0.11.14
 - hosts: localhost
   become: true
   roles:
-    - role: ansible-role-terraform
+    - role: diodonfrost.terraform
       vars:
         terraform_version: 0.11.14
 ```
