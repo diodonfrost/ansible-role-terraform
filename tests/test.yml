@@ -1,4 +1,5 @@
 ---
-- hosts: localhost
+- name: Test terraform role
+  hosts: localhost
   roles:
     - diodonfrost.terraform
