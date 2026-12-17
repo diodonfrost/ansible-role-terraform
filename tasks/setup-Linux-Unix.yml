@@ -31,7 +31,7 @@
   ansible.builtin.get_url:
     url: "{{ terraform_pkg_url }}"
     dest: "/tmp/terraform_{{ _terraform_version }}_linux_{{ _terraform_arch }}.zip"
-    checksum: "{{ ('sha256:' + terraform_checksum_url) if terraform_checksum_verify else omit }}"
+    checksum: "{{ ('sha256:' + terraform_checksum_url) if terraform_checksum_verify | bool else omit }}"
     mode: '0644'
   check_mode: false
   when: _terraform_version not in ( terraform_installed_version.stdout_lines | default(['empty'], true) | first )
