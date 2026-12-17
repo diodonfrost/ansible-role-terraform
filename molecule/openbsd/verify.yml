@@ -5,6 +5,7 @@
     - name: OpenBSD | Terraform should be functionnal
       ansible.builtin.command: terraform --version
       register: terraform_result
+      changed_when: false
 
     - name: OpenBSD | Verify commands outputs
       ansible.builtin.assert:

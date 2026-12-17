@@ -5,6 +5,7 @@
     - name: Linux | Terraform should be functionnal
       ansible.builtin.command: terraform --version
       register: terraform_result
+      changed_when: false
 
     - name: Linux | Verify commands outputs
       ansible.builtin.assert:

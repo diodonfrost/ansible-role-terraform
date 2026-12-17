@@ -5,6 +5,7 @@
     - name: Windows | Terraform should be functionnal
       ansible.windows.win_command: terraform --version
       register: terraform_result
+      changed_when: false
 
     - name: Windows | Verify commands outputs
       ansible.builtin.assert:
